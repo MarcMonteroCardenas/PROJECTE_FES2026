@@ -1,1 +1,0 @@
-print("estem provant aixo")
