@@ -3,7 +3,11 @@ import time
 from controladors import controlador_co2, termostat
 from potencia.py import calcular_potencia
 
-aula1 = Aula("Aula 1", 19.5, 1200, 300, True, True, 60) 
+aula_g = Aula("Q1/1003", 19.5, 1200, 300, True, True, 60)
+aula_p = Aula("Q1/1005", 19.5, 1200, 300, True, True, 60)
+aula_m = Aula("Aula 1", 19.5, 1200, 300, True, True, 60)
+aula_lab_e = Aula("Aula 1", 19.5, 1200, 300, True, True, 60)
+aula_lab_q = Aula("Aula 1", 19.5, 1200, 300, True, True, 60)
 
 controlador_co2(aula1)
 
