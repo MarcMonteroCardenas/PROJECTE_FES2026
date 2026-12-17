@@ -1,9 +1,11 @@
 from aula import Aula
-from controladors import controlador_co2
+from controladors import controlador_co2, termostat
 
 aula1 = Aula("Aula 1", 19.5, 1200, 300, True, True, 60) 
 
 controlador_co2(aula1)
+
+termostat(aula1)
 
 for minut in range(60):
     controlador_co2(aula1)

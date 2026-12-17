@@ -26,3 +26,17 @@ def controlador_co2(aula, dt = 1):
 
     # Control del LED
     aula.led_co2 = aula.co2 > 900
+
+def termostat (aula):
+    if aula.temperatura < 22 and aula.moviment == True:
+        aula.termostat = True
+        print (aula.termostat)
+    else:
+        print(aula.termostat)
+
+def actualitzacio_aula (aula):
+    aula.temperatura = float(input("Entra la temperatura: "))
+    aula.co2 = float(input("Introdueix la quantitat de co2 de l'aula: "))
+    aula.finestra = int(input("Introduexi l'estat de la finestra (0: tancat, 1:obert): "))
+    aula.lluminositat = int(input("Introdueix la lluminositat de l'aula: "))
+    aula.volum = float(input("Introduexi el volum de l'aula: "))
