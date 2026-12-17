@@ -14,4 +14,7 @@ class Aula:
         self.llums = False
         self.termostat = False
         self.led_co2 = False
+
+        self.potencia = 0
+        # self.energia = 0
     
