@@ -12,7 +12,7 @@ def controlador_co2(aula, dt = 1):
     else:
         k = 1.5/aula.volum
 
-    # Generacio de CO2
+    # Generació de CO2
     if aula.moviment: #si hi ha moviment hi ha gent a dins l'aula que genera co2
         G = 20
     else:
@@ -34,6 +34,7 @@ def termostat (aula):
     else:
         print(aula.termostat)
 
+#Funció provisional per inserir valors a mà i tenir més facilitat de detectar i localitzar els possibles errors
 def actualitzacio_aula (aula):
     aula.temperatura = float(input("Entra la temperatura: "))
     aula.co2 = float(input("Introdueix la quantitat de co2 de l'aula: "))

@@ -1,7 +1,7 @@
 class Aula:
     def __init__(self, nom, temperatura, co2, lluminositat, moviment, finestra, volum):
-        #__init__ es com si fos un struct en C pero sense ser-ho, es mes haviat un "inicialitzador" de la instancia 
-        # incialitzem cada valor que te una clase 
+        #__init__ es com si fos un struct en C pero sense ser-ho, es més aviat un "inicialitzador" de la instancia 
+        # incialitzem cada valor que té una clase 
         # self fa referencia a la instancia que executa el codi
         self.nom = nom
         self.temperatura = temperatura
