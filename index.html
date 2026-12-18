@@ -3,125 +3,111 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f3f6f4">
+    <meta name="theme-color" content="#f5f5f7">
     <title>Aula 1 | Monitor ambiental</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
     <script src="app.js" defer></script>
   </head>
   <body>
-    <div class="page-shell">
+    <div class="dashboard">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="Monitor ambiental, inicio">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M5 25V14.5L16 6l11 8.5V25H5Z" />
-              <path d="M12 25v-8h8v8M9 14h.01M23 14h.01" />
-            </svg>
-          </span>
-          <span class="brand-copy">
-            <strong>AulaSense</strong>
-            <span>MONITORIZACIÓN AMBIENTAL</span>
-          </span>
-        </a>
-        <span class="topbar-note"><span class="live-dot"></span> Datos de simulación</span>
+        <a class="site-title" href="#" aria-label="Monitor ambiental, inicio">Monitor ambiental</a>
+        <span class="data-mode"><span class="mode-mark" aria-hidden="true"></span>Datos simulados</span>
       </header>
 
       <main>
         <section class="room-heading" aria-labelledby="room-title">
           <div>
-            <p class="eyebrow">ESPACIO MONITORIZADO <span class="eyebrow-line"></span></p>
+            <p class="room-context">Monitor de aula</p>
             <h1 id="room-title">Aula 1</h1>
-            <p class="room-subtitle">Estado ambiental y lecturas de los sensores</p>
           </div>
           <div class="room-code">
-            <span class="code-label">IDENTIFICADOR</span>
+            <span>Identificador</span>
             <strong>Q1/1003</strong>
           </div>
         </section>
 
-        <section class="status-panel" aria-live="polite">
-          <span class="status-icon" aria-hidden="true"></span>
-          <div class="status-copy">
-            <span class="status-caption">ESTADO DEL AULA · SEGÚN EL LÍMITE DE CO₂</span>
-            <strong id="overall-status">Cargando lecturas…</strong>
+        <section class="air-panel" id="co2-card" aria-labelledby="air-title">
+          <div class="air-main">
+            <div class="air-heading">
+              <span class="air-symbol" aria-hidden="true">CO₂</span>
+              <h2 id="air-title">Calidad del aire</h2>
+            </div>
+
+            <p class="air-reading">
+              <span id="co2-value">—</span>
+              <span class="air-unit">ppm</span>
+            </p>
+
+            <div class="air-limit">
+              <span>Umbral configurado</span>
+              <strong>900 ppm</strong>
+            </div>
+            <div
+              class="co2-meter"
+              id="co2-meter-track"
+              role="img"
+              aria-label="Nivel de CO₂ respecto al umbral de 900 ppm"
+            >
+              <span class="co2-meter-fill" id="co2-meter-fill"></span>
+              <span class="threshold-mark" aria-hidden="true"></span>
+            </div>
+            <p class="co2-distance" id="co2-distance">Esperando lectura</p>
           </div>
-          <span class="reading-time" id="reading-time"></span>
+
+          <aside class="status-panel" id="status-panel" aria-live="polite">
+            <span class="status-icon" aria-hidden="true"></span>
+            <div class="status-copy">
+              <p>Estado del CO₂</p>
+              <strong id="overall-status">Cargando lecturas…</strong>
+            </div>
+            <span class="co2-status" id="co2-status">Esperando lectura</span>
+          </aside>
         </section>
 
-        <div class="section-heading">
-          <div>
-            <h2>Lecturas actuales</h2>
-            <p>Último registro disponible para esta aula</p>
+        <section class="readings-section" aria-labelledby="readings-title">
+          <div class="readings-heading">
+            <div>
+              <h2 id="readings-title">Temperatura y control</h2>
+              <p>Lecturas del registro más reciente</p>
+            </div>
+            <span class="reading-time" id="reading-time"></span>
           </div>
-          <button class="refresh-button" id="refresh-button" type="button">
-            <span aria-hidden="true">↻</span>
-            Actualizar datos
-          </button>
-        </div>
 
-        <p class="error-message" id="error-message" role="alert" hidden></p>
+          <p class="error-message" id="error-message" role="alert" hidden></p>
 
-        <section class="sensor-grid" aria-label="Lecturas de los sensores">
-          <article class="sensor-card">
-            <div class="sensor-card-top">
-              <span class="sensor-icon temperature-icon" aria-hidden="true">°</span>
-              <span class="sensor-kind">TEMPERATURA</span>
-            </div>
-            <p class="sensor-value"><span id="temperature-value">—</span><span class="sensor-unit">°C</span></p>
-            <p class="sensor-description">Temperatura ambiente</p>
-          </article>
+          <div class="readings-grid">
+            <article class="reading">
+              <div class="reading-title">
+                <span class="reading-symbol" aria-hidden="true">°</span>
+                <h3>Temperatura</h3>
+              </div>
+              <p class="reading-value">
+                <span id="temperature-value">—</span>
+                <small>°C</small>
+              </p>
+              <p class="reading-note">Temperatura ambiente</p>
+            </article>
 
-          <article class="sensor-card" id="co2-card">
-            <div class="sensor-card-top">
-              <span class="sensor-icon co2-icon" aria-hidden="true">CO₂</span>
-              <span class="sensor-kind">CALIDAD DEL AIRE</span>
-            </div>
-            <p class="sensor-value"><span id="co2-value">—</span><span class="sensor-unit">ppm</span></p>
-            <p class="sensor-description">CO₂ · límite configurado: 900 ppm</p>
-            <span class="sensor-status" id="co2-status">Esperando lectura</span>
-          </article>
-
-          <article class="sensor-card">
-            <div class="sensor-card-top">
-              <span class="sensor-icon light-icon" aria-hidden="true">☼</span>
-              <span class="sensor-kind">ILUMINACIÓN</span>
-            </div>
-            <p class="sensor-value"><span id="light-value">—</span><span class="sensor-unit">unid.</span></p>
-            <p class="sensor-description">Lectura de luminosidad</p>
-          </article>
-
-          <article class="sensor-card state-card">
-            <div class="sensor-card-top">
-              <span class="sensor-icon presence-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="8" r="3" />
-                  <path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6" />
-                </svg>
-              </span>
-              <span class="sensor-kind">PRESENCIA</span>
-            </div>
-            <p class="state-value" id="movement-value">—</p>
-            <p class="sensor-description">Detección de movimiento</p>
-          </article>
-
-          <article class="sensor-card state-card">
-            <div class="sensor-card-top">
-              <span class="sensor-icon window-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <rect x="4" y="4" width="16" height="16" rx="1" />
-                  <path d="M12 4v16M4 12h16" />
-                </svg>
-              </span>
-              <span class="sensor-kind">VENTANA</span>
-            </div>
-            <p class="state-value" id="window-value">—</p>
-            <p class="sensor-description">Estado de la ventana</p>
-          </article>
+            <article class="reading">
+              <div class="reading-title">
+                <span class="reading-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="5" width="16" height="14" rx="1" />
+                    <path d="M7 9h10M7 12h10M7 15h10" />
+                  </svg>
+                </span>
+                <h3>Purificador de CO₂</h3>
+              </div>
+              <p class="reading-value reading-state" id="purifier-value">—</p>
+              <p class="reading-note">Estado del dispositivo</p>
+            </article>
+          </div>
         </section>
 
         <footer class="page-footer">
-          <span>Fuente de datos: <code>dades_simulades.csv</code></span>
-          <span>Las lecturas se muestran tal como aparecen en el archivo</span>
+          <span>Fuente: <code>dades_simulades.csv</code></span>
+          <button class="refresh-button" id="refresh-button" type="button">Actualizar datos</button>
         </footer>
       </main>
     </div>

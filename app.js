@@ -7,9 +7,7 @@ const requiredColumns = [
   "nom",
   "temperatura",
   "co2",
-  "lluminositat",
-  "moviment",
-  "finestra",
+  "purificador_co2",
 ];
 
 const numberFormat = new Intl.NumberFormat("es-ES");
@@ -25,10 +23,11 @@ const elements = {
   temperature: document.querySelector("#temperature-value"),
   co2: document.querySelector("#co2-value"),
   co2Card: document.querySelector("#co2-card"),
+  co2Meter: document.querySelector("#co2-meter-fill"),
+  co2MeterTrack: document.querySelector("#co2-meter-track"),
+  co2Distance: document.querySelector("#co2-distance"),
   co2Status: document.querySelector("#co2-status"),
-  light: document.querySelector("#light-value"),
-  movement: document.querySelector("#movement-value"),
-  window: document.querySelector("#window-value"),
+  purifier: document.querySelector("#purifier-value"),
   error: document.querySelector("#error-message"),
   refreshButton: document.querySelector("#refresh-button"),
 };
@@ -66,9 +65,7 @@ function parseCsv(text) {
       nom: record.nom,
       temperatura: parseNumber(record.temperatura, "temperatura", lineNumber),
       co2: parseNumber(record.co2, "co2", lineNumber),
-      lluminositat: parseNumber(record.lluminositat, "lluminositat", lineNumber),
-      moviment: parseNumber(record.moviment, "moviment", lineNumber),
-      finestra: parseNumber(record.finestra, "finestra", lineNumber),
+      purificador_co2: parseNumber(record.purificador_co2, "purificador_co2", lineNumber),
     };
   });
 }
@@ -96,16 +93,24 @@ function renderReading(reading) {
   if (!reading) {
     throw new Error(`No se encontraron mediciones para el aula ${ROOM_ID}.`);
   }
-  if (![0, 1].includes(reading.moviment) || ![0, 1].includes(reading.finestra)) {
-    throw new Error("Los valores de movimiento y ventana deben ser 0 o 1.");
+  if (![0, 1].includes(reading.purificador_co2)) {
+    throw new Error("El estado del purificador debe ser 0 o 1.");
   }
 
   const isCo2Alert = reading.co2 > CO2_LIMIT;
   elements.temperature.textContent = temperatureFormat.format(reading.temperatura);
   elements.co2.textContent = numberFormat.format(reading.co2);
-  elements.light.textContent = numberFormat.format(reading.lluminositat);
-  elements.movement.textContent = reading.moviment === 1 ? "Detectada" : "No detectada";
-  elements.window.textContent = reading.finestra === 1 ? "Abierta" : "Cerrada";
+  elements.purifier.textContent = reading.purificador_co2 === 1 ? "Encendido" : "Apagado";
+  elements.co2Meter.style.width = `${Math.min((reading.co2 / CO2_LIMIT) * 100, 100)}%`;
+  elements.co2MeterTrack.setAttribute(
+    "aria-label",
+    `CO₂: ${numberFormat.format(reading.co2)} ppm. Umbral: ${numberFormat.format(CO2_LIMIT)} ppm.`,
+  );
+  elements.co2Distance.textContent = isCo2Alert
+    ? `Supera el umbral por ${numberFormat.format(reading.co2 - CO2_LIMIT)} ppm`
+    : reading.co2 === CO2_LIMIT
+      ? "En el umbral configurado"
+      : `${numberFormat.format(CO2_LIMIT - reading.co2)} ppm por debajo del umbral`;
   elements.readingTime.textContent = `Última lectura · ${reading.hora}`;
   elements.overallStatus.textContent = isCo2Alert
     ? `CO₂ por encima del límite de ${numberFormat.format(CO2_LIMIT)} ppm`
