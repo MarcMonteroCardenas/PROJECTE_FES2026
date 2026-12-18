@@ -13,9 +13,7 @@ def termostat (aula):
         print(aula.termostat)
         
 def iluminacio (aula):
-    if aula.lluminositat<500 and llums = False:
-        llums= True
-    elif aula.lluminositat-
+    
 
 #Funció provisional per inserir valors a mà i tenir més facilitat de detectar i localitzar els possibles errors
 #def actualitzacio_aula (aula):
