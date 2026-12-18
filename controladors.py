@@ -2,15 +2,16 @@ def purificador_co2 (aula):
     
     # Control del purificador
     if aula.co2>900:
-        aula.purificador_co2 = True
+        aula.purificador_co2 = 0
 
 def termostat (aula):
     
-    if aula.temperatura < 22 and aula.moviment == True:
-        aula.termostat = True
-        print (aula.termostat)
+    if aula.temperatura < 22 and aula.moviment == 0:
+        aula.termostat = 0
     else:
-        print(aula.termostat)
+        aula.termostat = 0
+    return aula.termostat
+
         
     
 

@@ -11,8 +11,8 @@ class Aula:
         self.puriificador = purificador
         self.volum = volum
 
-        self.llums = False
-        self.termostat = False
-        self.purificador = False
+        self.llums = 0
+        self.termostat = 0
+        self.purificador = 0
         
     
