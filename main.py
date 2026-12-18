@@ -5,9 +5,9 @@ from potencia.py import calcular_potencia
 
 aula_g = Aula("Q1/1003", 19.5, 1200, 300, True, True, 60)
 aula_p = Aula("Q1/1005", 19.5, 1200, 300, True, True, 60)
-aula_m = Aula("Aula 1", 19.5, 1200, 300, True, True, 60)
-aula_lab_e = Aula("Aula 1", 19.5, 1200, 300, True, True, 60)
-aula_lab_q = Aula("Aula 1", 19.5, 1200, 300, True, True, 60)
+aula_m = Aula("Q4/1005", 19.5, 1200, 300, True, True, 60)
+aula_lab_e = Aula("Q6/2008", 19.5, 1200, 300, True, True, 60)
+aula_lab_q = Aula("Q6/1012", 19.5, 1200, 300, True, True, 60)
 
 controlador_co2(aula1)
 
