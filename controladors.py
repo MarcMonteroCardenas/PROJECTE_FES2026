@@ -1,4 +1,4 @@
-def purficador_co2 (aula):
+def purificador_co2 (aula):
     
     # Control del purificador
     if aula.co2>900:
@@ -12,7 +12,6 @@ def termostat (aula):
     else:
         print(aula.termostat)
         
-def iluminacio (aula):
     
 
 #Funció provisional per inserir valors a mà i tenir més facilitat de detectar i localitzar els possibles errors
