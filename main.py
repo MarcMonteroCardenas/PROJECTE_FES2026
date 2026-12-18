@@ -2,11 +2,6 @@ from aula import Aula
 from controladors import purificador_co2, termostat
 import csv
 
-# Inicialització de les aules
-aula_g = Aula("Q1/1003", 19.5, 450, 300, True, False, 324)
-aula_p = Aula("Q4/1005", 20.2, 550, 300, False, False, 180)
-aula_lab = Aula("Q6/1012", 21.1, 600, 300, False, False, 240)
-
 # Diccionari d'aules
 aules = {
     "Q1/1003": aula_g,
