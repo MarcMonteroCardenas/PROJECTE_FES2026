@@ -12,7 +12,6 @@ def termostat (aula):
     else:
         print(aula.termostat)
         
-def iluminacio (aula):
     
 
 #Funció provisional per inserir valors a mà i tenir més facilitat de detectar i localitzar els possibles errors
