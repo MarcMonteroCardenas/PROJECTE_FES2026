@@ -1,4 +1,4 @@
-def purficador_co2 (aula):
+def purificador_co2 (aula):
     
     # Control del purificador
     if aula.co2>900:
