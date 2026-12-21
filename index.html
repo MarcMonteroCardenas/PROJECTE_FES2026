@@ -1,115 +1,108 @@
 <!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f5f7">
-    <title>Aula 1 | Monitor ambiental</title>
-    <link rel="stylesheet" href="dashboard.css">
-    <script src="app.js" defer></script>
-  </head>
-  <body>
-    <div class="dashboard">
-      <header class="topbar">
-        <a class="site-title" href="#" aria-label="Monitor ambiental, inicio">Monitor ambiental</a>
-        <span class="data-mode"><span class="mode-mark" aria-hidden="true"></span>Datos simulados</span>
-      </header>
-
-      <main>
-        <section class="room-heading" aria-labelledby="room-title">
-          <div>
-            <p class="room-context">Monitor de aula</p>
-            <h1 id="room-title">Aula 1</h1>
-          </div>
-          <div class="room-code">
-            <span>Identificador</span>
-            <strong>Q1/1003</strong>
-          </div>
-        </section>
-
-        <section class="air-panel" id="co2-card" aria-labelledby="air-title">
-          <div class="air-main">
-            <div class="air-heading">
-              <span class="air-symbol" aria-hidden="true">CO₂</span>
-              <h2 id="air-title">Calidad del aire</h2>
-            </div>
-
-            <p class="air-reading">
-              <span id="co2-value">—</span>
-              <span class="air-unit">ppm</span>
-            </p>
-
-            <div class="air-limit">
-              <span>Umbral configurado</span>
-              <strong>900 ppm</strong>
-            </div>
-            <div
-              class="co2-meter"
-              id="co2-meter-track"
-              role="img"
-              aria-label="Nivel de CO₂ respecto al umbral de 900 ppm"
-            >
-              <span class="co2-meter-fill" id="co2-meter-fill"></span>
-              <span class="threshold-mark" aria-hidden="true"></span>
-            </div>
-            <p class="co2-distance" id="co2-distance">Esperando lectura</p>
-          </div>
-
-          <aside class="status-panel" id="status-panel" aria-live="polite">
-            <span class="status-icon" aria-hidden="true"></span>
-            <div class="status-copy">
-              <p>Estado del CO₂</p>
-              <strong id="overall-status">Cargando lecturas…</strong>
-            </div>
-            <span class="co2-status" id="co2-status">Esperando lectura</span>
-          </aside>
-        </section>
-
-        <section class="readings-section" aria-labelledby="readings-title">
-          <div class="readings-heading">
-            <div>
-              <h2 id="readings-title">Temperatura y control</h2>
-              <p>Lecturas del registro más reciente</p>
-            </div>
-            <span class="reading-time" id="reading-time"></span>
-          </div>
-
-          <p class="error-message" id="error-message" role="alert" hidden></p>
-
-          <div class="readings-grid">
-            <article class="reading">
-              <div class="reading-title">
-                <span class="reading-symbol" aria-hidden="true">°</span>
-                <h3>Temperatura</h3>
-              </div>
-              <p class="reading-value">
-                <span id="temperature-value">—</span>
-                <small>°C</small>
-              </p>
-              <p class="reading-note">Temperatura ambiente</p>
-            </article>
-
-            <article class="reading">
-              <div class="reading-title">
-                <span class="reading-symbol" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <rect x="4" y="5" width="16" height="14" rx="1" />
-                    <path d="M7 9h10M7 12h10M7 15h10" />
-                  </svg>
-                </span>
-                <h3>Purificador de CO₂</h3>
-              </div>
-              <p class="reading-value reading-state" id="purifier-value">—</p>
-              <p class="reading-note">Estado del dispositivo</p>
-            </article>
-          </div>
-        </section>
-
-        <footer class="page-footer">
-          <span>Fuente: <code>dades_simulades.csv</code></span>
-          <button class="refresh-button" id="refresh-button" type="button">Actualizar datos</button>
-        </footer>
-      </main>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f6">
+  <meta name="description" content="Projecte FES 2026: monitoratge ambiental d'aules amb dades simulades.">
+  <title>Aula Connectada | Projecte FES 2026</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a href="#inici" class="brand" aria-label="Aula Connectada, inici">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Aula<span class="brand-accent">Connectada</span><small>PROJECTE FES · 2026</small></span>
+      </a>
+      <nav aria-label="Navegació principal">
+        <a href="#inici" id="nav-home">Inici</a>
+        <a href="#demo" id="nav-demo">Demo</a>
+      </nav>
+      <a class="source-link" href="https://github.com/MarcMonteroCardenas/PROJECTE_FES2026" target="_blank" rel="noopener noreferrer">Codi font</a>
     </div>
-  </body>
+  </header>
+  <main>
+    <div id="home-page" class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="mode-dot"></span> Monitoratge ambiental · Prototip IoT</div>
+          <h1>Aules més<br> <span>connectades.</span></h1>
+          <p>Un sistema per monitorar la temperatura, la concentració de CO₂ i el moviment de les aules, i visualitzar l'estat dels dispositius de control.</p>
+          <div class="hero-actions"><a class="button primary" href="#demo">Explorar la demo</a><a class="button secondary" href="#funcionament">Com funciona</a></div>
+          <div class="hero-meta"><div><strong id="home-rooms">3</strong><span>Aules simulades</span></div><div><strong id="home-count">81</strong><span>Registres de dades</span></div><div><strong>30 min</strong><span>Entre lectures</span></div></div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-top"><div><span class="micro">VISUALITZACIÓ DE L'AULA</span><strong>Q1/1003</strong></div><span class="demo-label"><i></i> Dades simulades</span></div>
+          <canvas id="hero-room" width="900" height="650" aria-label="Esquema representatiu d'una aula amb taules, finestres, llums i dispositius de monitoratge" role="img"></canvas>
+          <div class="floating-metrics">
+            <div class="floating-stat"><span id="home-time">CO₂ · 11:30</span><strong><span id="home-co2">954</span> <small>ppm</small></strong><span class="tag warn" id="home-alert">Supera el llindar</span></div>
+            <div class="floating-stat"><span>Temperatura</span><strong><span id="home-temp">20,70</span> <small>°C</small></strong><span class="tag good" id="home-motion">Moviment detectat</span></div>
+          </div>
+          <div class="visual-caption" id="home-caption">Representació esquemàtica · Exemple del CSV a les 11:30</div>
+        </div>
+      </section>
+      <section class="section" id="funcionament">
+        <div class="section-header"><div><p class="eyebrow">EL PROJECTE</p><h2>De la lectura a la visualització</h2></div><p>El prototip uneix la simulació de dades amb una interfície web perquè es pugui consultar l'estat de cada aula.</p></div>
+        <div class="steps">
+          <article><span class="step-icon">◎</span><h3>Monitoratge</h3><p>Lectures de temperatura, CO₂ i moviment recollides al fitxer de dades simulades.</p></article>
+          <article><span class="step-icon">⌗</span><h3>Model i control</h3><p>La classe <code>Aula</code> i els controladors Python defineixen els atributs i la lògica del sistema.</p></article>
+          <article><span class="step-icon">▥</span><h3>Interfície web</h3><p>JavaScript llegeix el CSV i presenta les mesures, els avisos i els estats de cada aula.</p></article>
+        </div>
+      </section>
+      <section class="cta-strip"><div><h2>Consulta una aula al llarg del dia.</h2><p>Selecciona l'espai i l'hora per veure les dades que ja tenim al projecte.</p></div><a href="#demo" class="button primary">Obrir la demo</a></section>
+    </div>
+    <div id="demo-page" class="page" hidden>
+      <section class="demo-intro">
+        <div><p class="eyebrow"><span class="mode-dot"></span> DEMOSTRACIÓ INTERACTIVA</p><h1>Com funciona el projecte?</h1><p>El sistema reprodueix dades de tres aules. Selecciona l'hora i l'espai per entendre com es visualitzen les lectures i els estats dels dispositius.</p></div>
+        <div class="demo-intro-aside"><span class="demo-label"><i></i> Simulació, no dades en directe</span><span>Font: <code>dades_simulades.csv</code></span></div>
+      </section>
+      <div class="flow" aria-label="Flux del sistema">
+        <div><span class="flow-icon" aria-hidden="true">◎</span><strong>Sensors simulats</strong><small>CO₂ · temperatura · moviment</small></div>
+        <b aria-hidden="true">›</b><div><span class="flow-icon" aria-hidden="true">▤</span><strong>Registre CSV</strong><small id="flow-count">81 lectures · 08:00–21:00</small></div>
+        <b aria-hidden="true">›</b><div class="flow-outputs"><span class="output-caption">Lectura independent del CSV</span><div><strong>Model Python</strong><small>aula.py · controladors.py · main.py</small></div><div><strong>Dashboard web</strong><small>HTML · CSS · JavaScript</small></div></div>
+      </div>
+      <section id="dashboard" class="dashboard" aria-labelledby="dashboard-title">
+        <div class="dashboard-header">
+          <div><p class="eyebrow">MONITOR D'AULA</p><h2 id="dashboard-title">Aula Q1/1003</h2><p class="subtle" id="reading-time">Carregant registres…</p></div>
+          <div class="dashboard-controls"><label for="room-select">Selecciona una aula</label><select id="room-select"><option value="Q1/1003">Aula Q1/1003</option><option value="Q4/1005">Aula Q4/1005</option><option value="Q6/1012">Aula Q6/1012</option></select></div>
+        </div>
+        <p id="error-message" class="error" role="alert" hidden></p>
+        <div class="time-controls">
+          <button type="button" class="play" id="play-button" aria-label="Reproduir dia" title="Reproduir dia">▶</button>
+          <div class="time-slider"><label for="time-range">Hora de la simulació <strong id="time-label">21:00</strong></label><input id="time-range" type="range" min="0" max="26" step="1" value="26"><div class="time-ticks"><span>08:00</span><span>12:00</span><span>16:00</span><span>21:00</span></div></div>
+          <button class="button secondary compact" id="latest-button">Última lectura</button>
+        </div>
+        <div class="dashboard-grid">
+          <aside class="metrics" aria-label="Lectures dels sensors">
+            <article id="co2-card" class="metric-card co2-card"><div class="metric-head"><span class="metric-icon">CO₂</span><h3>Concentració de CO₂</h3></div><div class="metric-value"><strong id="co2-value">—</strong><span>ppm</span></div><div class="meter" id="co2-meter-track" role="img"><div id="co2-meter-fill"></div><span class="limit-marker"></span></div><div class="meter-scale"><span>0</span><span>900</span><span>1200</span></div><span class="tag" id="co2-status">—</span><p id="co2-distance">—</p></article>
+            <article class="metric-card"><div class="metric-head"><span class="metric-icon temp">°C</span><h3>Temperatura</h3></div><div class="metric-value"><strong id="temperature-value">—</strong><span>°C</span></div><p>Temperatura ambient</p></article>
+            <article class="metric-card"><div class="metric-head"><span class="metric-icon movement">◉</span><h3>Moviment</h3></div><strong class="metric-state" id="movement-value">—</strong><p>Lectura binària del sensor</p></article>
+          </aside>
+          <article class="room-panel">
+            <div class="room-panel-head"><div><h3>Visualització de l'aula</h3><p>Esquema representatiu</p></div><span class="tag" id="room-state">—</span></div>
+            <div class="room-figure"><canvas id="room-canvas" width="900" height="650" role="img" aria-label="Esquema representatiu de l'aula; l'estat es mostra també als indicadors laterals"></canvas></div>
+            <div class="room-legend"><span><i class="legend-dot green"></i> Actiu</span><span><i class="legend-dot gray"></i> Inactiu</span><span><i class="legend-dot amber"></i> CO₂ superior a 900 ppm</span></div>
+          </article>
+          <aside class="devices" aria-label="Estat dels dispositius">
+            <div class="devices-head"><h3>Dispositius</h3><span>Estat a l'hora escollida</span></div>
+            <div class="device"><span class="device-icon">≋</span><div><strong>Purificador CO₂</strong><span id="purifier-value" class="device-state">—</span><small>Valor registrat al CSV</small></div></div>
+            <div class="device"><span class="device-icon">☀</span><div><strong>Llums</strong><span id="lights-value" class="device-state">—</span><small>Segons el moviment (main.py)</small></div></div>
+            <div class="device"><span class="device-icon">◒</span><div><strong>Termòstat</strong><span class="device-state inactive">No registrat</span><small>Control provisional retorna 0</small></div></div>
+            <div class="device-note"><strong>Llindar configurat</strong><span>900 ppm</span><p>L'avís de CO₂ és independent del valor registrat del purificador.</p></div>
+          </aside>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-header"><div><h3>Evolució durant el dia</h3><p id="chart-subtitle">Concentració de CO₂ (ppm)</p></div><div class="segmented" role="group" aria-label="Mesura de la gràfica"><button id="chart-co2" type="button" aria-pressed="true">CO₂</button><button id="chart-temp" type="button" aria-pressed="false">Temperatura</button></div></div>
+          <canvas id="trend-chart" role="img" aria-label="Gràfica de les lectures seleccionades de l'aula"></canvas>
+          <div class="chart-footer"><span id="chart-summary"></span><span><i class="legend-dot green"></i> Lectura <span id="threshold-legend">· – – Llindar 900 ppm</span></span></div>
+        </div>
+        <div class="data-footer"><span>Font: <code>dades_simulades.csv</code> · Dades del repositori</span><button id="refresh-button" class="button secondary compact" type="button">Actualitzar dades</button></div>
+      </section>
+      <section class="technical-note"><h2>Què demostra el prototip?</h2><p>Tant el programa Python com la web llegeixen el CSV de manera independent. El monitor llegeix els camps <code>hora</code>, <code>nom</code>, <code>temperatura</code>, <code>co2</code>, <code>purificador_co2</code> i <code>moviment</code>. La visualització manté els estats del CSV i aplica el mateix llindar de CO₂ que <code>app.js</code>.</p><details><summary>Notes de la implementació actual</summary><p>En el codi Python, <code>purificador_co2()</code> assigna 0 a <code>aula.purificador_co2</code> quan CO₂ supera 900 ppm, però <code>main.py</code> mostra <code>aula.purificador</code>. A més, el termòstat retorna 0 en ambdós casos. No s'han alterat aquests controladors: la demo mostra el registre i identifica l'avís per separat.</p><p>No hi ha valors de lluminositat, volum ni finestres al CSV actual; no s'han afegit mesures fictícies.</p></details></section>
+    </div>
+  </main>
+  <footer class="footer"><div><strong>AulaConnectada</strong><span>Projecte FES 2026 · Prototip acadèmic</span></div><a href="https://github.com/MarcMonteroCardenas/PROJECTE_FES2026" target="_blank" rel="noopener noreferrer">Repositori del projecte</a></footer>
+</body>
 </html>
