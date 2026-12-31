@@ -40,15 +40,15 @@
             <div class="floating-stat"><span id="home-time">CO₂ · 11:30</span><strong><span id="home-co2">954</span> <small>ppm</small></strong><span class="tag warn" id="home-alert">Supera el llindar</span></div>
             <div class="floating-stat"><span>Temperatura</span><strong><span id="home-temp">20,70</span> <small>°C</small></strong><span class="tag good" id="home-motion">Moviment detectat</span></div>
           </div>
-          <div class="visual-caption" id="home-caption">Representació esquemàtica · Exemple del CSV a les 11:30</div>
+          <div class="visual-caption" id="home-caption">Dades servides per Python (server.py) · Lectura de les 11:30</div>
         </div>
       </section>
       <section class="section" id="funcionament">
         <div class="section-header"><div><p class="eyebrow">EL PROJECTE</p><h2>De la lectura a la visualització</h2></div><p>El prototip uneix la simulació de dades amb una interfície web perquè es pugui consultar l'estat de cada aula.</p></div>
         <div class="steps">
-          <article><span class="step-icon">◎</span><h3>Monitoratge</h3><p>Lectures de temperatura, CO₂ i moviment recollides al fitxer de dades simulades.</p></article>
-          <article><span class="step-icon">⌗</span><h3>Model i control</h3><p>La classe <code>Aula</code> i els controladors Python defineixen els atributs i la lògica del sistema.</p></article>
-          <article><span class="step-icon">▥</span><h3>Interfície web</h3><p>JavaScript llegeix el CSV i presenta les mesures, els avisos i els estats de cada aula.</p></article>
+          <article><span class="step-icon">◎</span><h3>Monitoratge (CSV)</h3><p>Lectures de temperatura, CO₂ i moviment guardades a <code>dades_simulades.csv</code>.</p></article>
+          <article><span class="step-icon">⌗</span><h3>Backend Python</h3><p>Només Python (<code>server.py</code>) llegeix el CSV, calcula els estats i exposa <code>/api/lectures</code>.</p></article>
+          <article><span class="step-icon">▥</span><h3>Enllaç JavaScript</h3><p>JavaScript connecta amb Python via <code>/api/lectures</code> i dibuixa el panell i les gràfiques.</p></article>
         </div>
       </section>
       <section class="cta-strip"><div><h2>Consulta una aula al llarg del dia.</h2><p>Selecciona l'espai i l'hora per veure les dades que ja tenim al projecte.</p></div><a href="#demo" class="button primary">Obrir la demo</a></section>
@@ -56,12 +56,12 @@
     <div id="demo-page" class="page" hidden>
       <section class="demo-intro">
         <div><p class="eyebrow"><span class="mode-dot"></span> DEMOSTRACIÓ INTERACTIVA</p><h1>Com funciona el projecte?</h1><p>El sistema reprodueix dades de tres aules. Selecciona l'hora i l'espai per entendre com es visualitzen les lectures i els estats dels dispositius.</p></div>
-        <div class="demo-intro-aside"><span class="demo-label"><i></i> Simulació, no dades en directe</span><span>Font: <code>dades_simulades.csv</code></span></div>
+        <div class="demo-intro-aside"><span class="demo-label"><i></i> Simulació, no dades en directe</span><span>Backend: <code>server.py</code> (Python) → <code>/api/lectures</code></span></div>
       </section>
       <div class="flow" aria-label="Flux del sistema">
         <div><span class="flow-icon" aria-hidden="true">◎</span><strong>Sensors simulats</strong><small>CO₂ · temperatura · moviment</small></div>
         <b aria-hidden="true">›</b><div><span class="flow-icon" aria-hidden="true">▤</span><strong>Registre CSV</strong><small id="flow-count">81 lectures · 08:00–21:00</small></div>
-        <b aria-hidden="true">›</b><div class="flow-outputs"><span class="output-caption">Lectura independent del CSV</span><div><strong>Model Python</strong><small>aula.py · controladors.py · main.py</small></div><div><strong>Dashboard web</strong><small>HTML · CSS · JavaScript</small></div></div>
+        <b aria-hidden="true">›</b><div class="flow-outputs"><span class="output-caption">Pont Python → JavaScript</span><div><strong>Servidor Python</strong><small>server.py llegeix el CSV i envia JSON</small></div><div><strong>Dashboard web</strong><small>app.js fa d'enllaç amb /api/lectures</small></div></div>
       </div>
       <section id="dashboard" class="dashboard" aria-labelledby="dashboard-title">
         <div class="dashboard-header">
@@ -87,8 +87,8 @@
           </article>
           <aside class="devices" aria-label="Estat dels dispositius">
             <div class="devices-head"><h3>Dispositius</h3><span>Estat a l'hora escollida</span></div>
-            <div class="device"><span class="device-icon">≋</span><div><strong>Purificador CO₂</strong><span id="purifier-value" class="device-state">—</span><small>Valor registrat al CSV</small></div></div>
-            <div class="device"><span class="device-icon">☀</span><div><strong>Llums</strong><span id="lights-value" class="device-state">—</span><small>Segons el moviment (main.py)</small></div></div>
+            <div class="device"><span class="device-icon">≋</span><div><strong>Purificador CO₂</strong><span id="purifier-value" class="device-state">—</span><small>Estat enviat per Python</small></div></div>
+            <div class="device"><span class="device-icon">☀</span><div><strong>Llums</strong><span id="lights-value" class="device-state">—</span><small>Calculat per Python (moviment)</small></div></div>
             <div class="device"><span class="device-icon">◒</span><div><strong>Termòstat</strong><span class="device-state inactive">No registrat</span><small>Control provisional retorna 0</small></div></div>
             <div class="device-note"><strong>Llindar configurat</strong><span>900 ppm</span><p>L'avís de CO₂ és independent del valor registrat del purificador.</p></div>
           </aside>
@@ -98,9 +98,9 @@
           <canvas id="trend-chart" role="img" aria-label="Gràfica de les lectures seleccionades de l'aula"></canvas>
           <div class="chart-footer"><span id="chart-summary"></span><span><i class="legend-dot green"></i> Lectura <span id="threshold-legend">· – – Llindar 900 ppm</span></span></div>
         </div>
-        <div class="data-footer"><span>Font: <code>dades_simulades.csv</code> · Dades del repositori</span><button id="refresh-button" class="button secondary compact" type="button">Actualitzar dades</button></div>
+        <div class="data-footer"><span>Connexió: <code>Python (server.py)</code> → <code>/api/lectures</code> · Només Python llegeix el CSV</span><button id="refresh-button" class="button secondary compact" type="button">Actualitzar des de Python</button></div>
       </section>
-      <section class="technical-note"><h2>Què demostra el prototip?</h2><p>Tant el programa Python com la web llegeixen el CSV de manera independent. El monitor llegeix els camps <code>hora</code>, <code>nom</code>, <code>temperatura</code>, <code>co2</code>, <code>purificador_co2</code> i <code>moviment</code>. La visualització manté els estats del CSV i aplica el mateix llindar de CO₂ que <code>app.js</code>.</p><details><summary>Notes de la implementació actual</summary><p>En el codi Python, <code>purificador_co2()</code> assigna 0 a <code>aula.purificador_co2</code> quan CO₂ supera 900 ppm, però <code>main.py</code> mostra <code>aula.purificador</code>. A més, el termòstat retorna 0 en ambdós casos. No s'han alterat aquests controladors: la demo mostra el registre i identifica l'avís per separat.</p><p>No hi ha valors de lluminositat, volum ni finestres al CSV actual; no s'han afegit mesures fictícies.</p></details></section>
+      <section class="technical-note"><h2>Què demostra el prototip?</h2><p>Només Python (<code>server.py</code>) llegeix <code>dades_simulades.csv</code> i calcula els estats i avisos de CO₂ (900 ppm). JavaScript (<code>app.js</code>) actua únicament com a enllaç: demana les dades en JSON a <code>/api/lectures</code> i actualitza la interfície web.</p><details><summary>Notes de la implementació actual</summary><p>En el codi Python, <code>purificador_co2()</code> assigna 0 a <code>aula.purificador_co2</code> quan CO₂ supera 900 ppm, però <code>main.py</code> mostra <code>aula.purificador</code>. A més, el termòstat retorna 0 en ambdós casos. No s'han alterat aquests controladors: la demo mostra el registre i identifica l'avís per separat.</p><p>No hi ha valors de lluminositat, volum ni finestres al CSV actual; no s'han afegit mesures fictícies.</p></details></section>
     </div>
   </main>
   <footer class="footer"><div><strong>AulaConnectada</strong><span>Projecte FES 2026 · Prototip acadèmic</span></div><a href="https://github.com/MarcMonteroCardenas/PROJECTE_FES2026" target="_blank" rel="noopener noreferrer">Repositori del projecte</a></footer>

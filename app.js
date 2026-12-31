@@ -1,43 +1,15 @@
-// Adaptació de l'app.js original: mateixa font CSV i mateix llindar.
-const CO2_LIMIT = 900;
-const CSV_URL = "./dades_simulades.csv";
-const requiredColumns = ["hora", "nom", "temperatura", "co2", "purificador_co2", "moviment"];
+// Enllaç JavaScript <-> Python: la web NO llegeix el CSV; demana les dades processades a server.py.
+let CO2_LIMIT = 900;
+const API_URL = "/api/lectures";
 const numberFormat = new Intl.NumberFormat("ca-ES");
 const temperatureFormat = new Intl.NumberFormat("ca-ES", {minimumFractionDigits:2, maximumFractionDigits:2});
 const $ = id => document.getElementById(id);
 let records = [], roomRecords = [], index = 0, selectedMeasure = "co2", timer = null;
 
-function parseNumber(value, column, lineNumber) {
-  const parsed = Number(value);
-  if (value === "" || !Number.isFinite(parsed)) throw new Error(`Valor no vàlid de "${column}" a la línia ${lineNumber}.`);
-  return parsed;
-}
 function timeInMinutes(time) {
   const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(time);
   if (!match) throw new Error(`L'hora "${time}" no té el format HH:MM.`);
   return Number(match[1]) * 60 + Number(match[2]);
-}
-function parseCsv(text) {
-  const lines = text.split(/\r?\n/).filter(line => line.trim() !== "");
-  if (lines.length < 2) throw new Error("El CSV no conté mesures.");
-  const headers = lines[0].replace(/^\uFEFF/, "").split(",").map(h=>h.trim());
-  const missing = requiredColumns.filter(h=>!headers.includes(h));
-  if (missing.length) throw new Error(`Falten columnes: ${missing.join(", ")}.`);
-  return lines.slice(1).map((line,i)=>{
-    const values = line.split(",").map(v=>v.trim());
-    if(values.length !== headers.length) throw new Error(`Nombre de camps inesperat a la línia ${i+2}.`);
-    const r = Object.fromEntries(headers.map((h,j)=>[h,values[j]]));
-    const reading = {
-      hora:r.hora, nom:r.nom,
-      temperatura: parseNumber(r.temperatura,"temperatura",i+2),
-      co2: parseNumber(r.co2,"co2",i+2),
-      purificador_co2: parseNumber(r.purificador_co2,"purificador_co2",i+2),
-      moviment:parseNumber(r.moviment,"moviment",i+2)
-    };
-    timeInMinutes(reading.hora);
-    if (!reading.nom || reading.co2 < 0 || ![0,1].includes(reading.purificador_co2) || ![0,1].includes(reading.moviment)) throw new Error(`Lectura no vàlida a la línia ${i+2}.`);
-    return reading;
-  });
 }
 function latestRoomReading(list, roomId) {
   return list.filter(r=>r.nom===roomId).reduce((latest,r)=>!latest||timeInMinutes(r.hora)>timeInMinutes(latest.hora)?r:latest,null);
@@ -65,7 +37,8 @@ function setRoom(room, preferredTime) {
 function renderReading() {
   const r=roomRecords[index];
   if(!r)return;
-  const alert=r.co2>CO2_LIMIT;
+  const alert=typeof r.alerta_co2==="boolean"?r.alerta_co2:r.co2>CO2_LIMIT;
+  const lightsOn=typeof r.llums==="boolean"?r.llums:Boolean(r.moviment);
   $("dashboard-title").textContent="Aula "+r.nom;
   $("reading-time").textContent=(index===roomRecords.length-1?"Última lectura":"Lectura seleccionada")+" · "+r.hora+" · "+(index+1)+"/"+roomRecords.length;
   $("time-label").textContent=r.hora;
@@ -83,19 +56,26 @@ function renderReading() {
   $("room-state").className="tag "+(alert?"warn":"good");
   $("movement-value").textContent=r.moviment?"Detectat":"No detectat";
   setDevice("purifier-value",Boolean(r.purificador_co2));
-  setDevice("lights-value",Boolean(r.moviment)); // main.py assigna llums = moviment.
+  setDevice("lights-value",lightsOn);
   drawRoom($("room-canvas"),r);
   drawChart();
 }
 async function loadReadings() {
   const button=$("refresh-button");
   button.disabled=true;button.setAttribute("aria-busy","true");$("error-message").hidden=true;
+  if (location.protocol === "file:") {
+    displayError("Has obert index.html directament. Inicia el servidor Python amb 'python server.py' i obre http://localhost:8000.");
+    button.disabled=false;button.removeAttribute("aria-busy");
+    return;
+  }
   try {
-    const response=await fetch(CSV_URL,{cache:"no-store"});
-    if(!response.ok)throw new Error(`HTTP ${response.status}`);
-    const newRecords=parseCsv(await response.text());
-    records=newRecords;
-    const heroReading=records.find(r=>r.nom==="Q1/1003"&&r.hora==="11:30") || records.find(r=>r.nom==="Q1/1003");
+    const response=await fetch(API_URL,{cache:"no-store"});
+    const payload=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(payload.error || `HTTP ${response.status}`);
+    if(!Array.isArray(payload.records) || !payload.records.length)throw new Error("Python no ha retornat lectures.");
+    if(typeof payload.co2_limit==="number") CO2_LIMIT=payload.co2_limit;
+    records=payload.records;
+    const heroReading=records.find(r=>r.nom==="Q1/1003"&&r.hora==="11:30") || records.find(r=>r.nom==="Q1/1003") || records[0];
     if(heroReading){
       drawRoom($("hero-room"),heroReading);
       $("home-time").textContent="CO₂ · "+heroReading.hora;
@@ -105,7 +85,7 @@ async function loadReadings() {
       $("home-alert").className="tag "+(heroReading.co2>CO2_LIMIT?"warn":"good");
       $("home-motion").textContent=heroReading.moviment?"Moviment detectat":"Moviment no detectat";
       $("home-motion").className="tag "+(heroReading.moviment?"good":"");
-      $("home-caption").textContent="Representació esquemàtica · Exemple del CSV a les "+heroReading.hora;
+      $("home-caption").textContent="Dades servides per Python (server.py) · Lectura de les "+heroReading.hora;
     }
     $("home-count").textContent=records.length;
     const rooms=[...new Set(records.map(r=>r.nom))];
@@ -117,7 +97,7 @@ async function loadReadings() {
     $("room-select").value=rooms.includes(previous)?previous:rooms[0];
     setRoom($("room-select").value);
   } catch(error) {
-    displayError("No s'han pogut carregar les lectures: "+error.message);
+    displayError("No s'ha pogut connectar amb Python (/api/lectures). Assegura't d'executar 'python server.py': "+error.message);
   } finally {button.disabled=false;button.removeAttribute("aria-busy");}
 }
 function stopPlayback() {
