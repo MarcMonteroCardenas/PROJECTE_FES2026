@@ -57,6 +57,7 @@ function renderReading() {
   $("movement-value").textContent=r.moviment?"Detectat":"No detectat";
   setDevice("purifier-value",Boolean(r.purificador_co2));
   setDevice("lights-value",lightsOn);
+  setDevice("thermostat-value",Boolean(r.termostat));
   drawRoom($("room-canvas"),r);
   drawChart();
 }

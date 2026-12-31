@@ -16,6 +16,9 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from aula import Aula
+from controladors import purificador_co2 as controlar_purificador, termostat as controlar_termostat
+
 BASE_DIR = Path(__file__).resolve().parent
 CSV_PATH = BASE_DIR / "dades_simulades.csv"
 CO2_LIMIT = 900
@@ -42,11 +45,7 @@ def parse_number(value: str, column: str, line_number: int) -> float:
 
 
 def processar_lectura_python(row: dict[str, str], line_number: int) -> dict:
-    """Processa una fila del CSV en Python i calcula els estats dels dispositius.
-
-    Quan vulguis connectar `aula.py` i `controladors.py`, només cal importar-los
-    aquí i retornar els seus valors en aquest mateix diccionari.
-    """
+    """Processa una fila del CSV i calcula els estats amb controladors.py."""
     hora = (row.get("hora") or "").strip()
     nom = (row.get("nom") or "").strip()
     if not TIME_PATTERN.match(hora):
@@ -62,6 +61,10 @@ def processar_lectura_python(row: dict[str, str], line_number: int) -> dict:
     if co2 < 0 or purificador_co2 not in (0, 1) or moviment not in (0, 1):
         raise ValueError(f"Lectura fora de rang a la línia {line_number}.")
 
+    aula = Aula(nom, temperatura, co2, 0, moviment, purificador_co2, 0)
+    purificador_co2 = controlar_purificador(aula)
+    termostat = controlar_termostat(aula)
+
     return {
         "hora": hora,
         "nom": nom,
@@ -72,7 +75,7 @@ def processar_lectura_python(row: dict[str, str], line_number: int) -> dict:
         # Estats calculats directament per Python
         "alerta_co2": co2 > CO2_LIMIT,
         "llums": bool(moviment),
-        "termostat": 0,
+        "termostat": termostat,
     }
 
 

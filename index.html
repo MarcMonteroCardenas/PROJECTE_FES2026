@@ -87,10 +87,10 @@
           </article>
           <aside class="devices" aria-label="Estat dels dispositius">
             <div class="devices-head"><h3>Dispositius</h3><span>Estat a l'hora escollida</span></div>
-            <div class="device"><span class="device-icon">≋</span><div><strong>Purificador CO₂</strong><span id="purifier-value" class="device-state">—</span><small>Estat enviat per Python</small></div></div>
+            <div class="device"><span class="device-icon">≋</span><div><strong>Purificador CO₂</strong><span id="purifier-value" class="device-state">—</span><small>Calculat per Python (CO₂ &gt; 900 ppm)</small></div></div>
             <div class="device"><span class="device-icon">☀</span><div><strong>Llums</strong><span id="lights-value" class="device-state">—</span><small>Calculat per Python (moviment)</small></div></div>
-            <div class="device"><span class="device-icon">◒</span><div><strong>Termòstat</strong><span class="device-state inactive">No registrat</span><small>Control provisional retorna 0</small></div></div>
-            <div class="device-note"><strong>Llindar configurat</strong><span>900 ppm</span><p>L'avís de CO₂ és independent del valor registrat del purificador.</p></div>
+            <div class="device"><span class="device-icon">◒</span><div><strong>Termòstat</strong><span id="thermostat-value" class="device-state">—</span><small>Encès si &lt; 22 °C i hi ha moviment</small></div></div>
+            <div class="device-note"><strong>Llindar configurat</strong><span>900 ppm</span><p>El purificador s'encén quan se supera el llindar.</p></div>
           </aside>
         </div>
         <div class="chart-panel">
@@ -100,7 +100,7 @@
         </div>
         <div class="data-footer"><span>Connexió: <code>Python (server.py)</code> → <code>/api/lectures</code> · Només Python llegeix el CSV</span><button id="refresh-button" class="button secondary compact" type="button">Actualitzar des de Python</button></div>
       </section>
-      <section class="technical-note"><h2>Què demostra el prototip?</h2><p>Només Python (<code>server.py</code>) llegeix <code>dades_simulades.csv</code> i calcula els estats i avisos de CO₂ (900 ppm). JavaScript (<code>app.js</code>) actua únicament com a enllaç: demana les dades en JSON a <code>/api/lectures</code> i actualitza la interfície web.</p><details><summary>Notes de la implementació actual</summary><p>En el codi Python, <code>purificador_co2()</code> assigna 0 a <code>aula.purificador_co2</code> quan CO₂ supera 900 ppm, però <code>main.py</code> mostra <code>aula.purificador</code>. A més, el termòstat retorna 0 en ambdós casos. No s'han alterat aquests controladors: la demo mostra el registre i identifica l'avís per separat.</p><p>No hi ha valors de lluminositat, volum ni finestres al CSV actual; no s'han afegit mesures fictícies.</p></details></section>
+      <section class="technical-note"><h2>Què demostra el prototip?</h2><p>Només Python (<code>server.py</code>) llegeix <code>dades_simulades.csv</code> i calcula els estats i avisos de CO₂ (900 ppm). JavaScript (<code>app.js</code>) actua únicament com a enllaç: demana les dades en JSON a <code>/api/lectures</code> i actualitza la interfície web.</p><details><summary>Notes de la implementació actual</summary><p>El purificador i el termòstat es calculen amb <code>controladors.py</code>.</p><p>No hi ha valors de lluminositat, volum ni finestres al CSV actual; no s'han afegit mesures fictícies.</p></details></section>
     </div>
   </main>
   <footer class="footer"><div><strong>AulaConnectada</strong><span>Projecte FES 2026 · Prototip acadèmic</span></div><a href="https://github.com/MarcMonteroCardenas/PROJECTE_FES2026" target="_blank" rel="noopener noreferrer">Repositori del projecte</a></footer>
